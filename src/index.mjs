@@ -18,11 +18,6 @@ const ruleFunction = (method, opts) => {
 	// sources to import custom selectors from
 	const importFrom = [].concat(Object(opts).importFrom || []);
 
-	// conditionally promise any custom selectors are imported
-	const customMediaPromise = isMethodAlwaysKnown(method) || isMethodKnown(method)
-		? getCustomMediaFromImports(importFrom)
-		: {};
-
 	return async (root, result) => {
 		// valid methods are: "always" || "always-known" || "never" || "known" || true || null
 		const validOptions = stylelint.utils.validateOptions(result, ruleName, {
@@ -36,7 +31,7 @@ const ruleFunction = (method, opts) => {
 		if (validOptions && !isMethodIndifferent(method)) {
 			// all custom properties from the file and imports
 			const customMedia = isMethodAlwaysKnown(method) || isMethodKnown(method)
-				? Object.assign(await customMediaPromise, getCustomMediaFromRoot(root))
+				? Object.assign(await getCustomMediaFromImports(importFrom, result.stylelint.postcss), getCustomMediaFromRoot(root))
 				: {};
 
 			// check every @media at-rule

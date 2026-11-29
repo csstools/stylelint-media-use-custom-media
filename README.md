@@ -7,6 +7,8 @@
 [Media Use Custom Media] is a [stylelint] rule to enforce usage of custom media
 queries in CSS.
 
+> Use the built-in [`no-unknown-custom-media`](https://stylelint.io/user-guide/rules/no-unknown-custom-media/) rule instead.
+
 ## Usage
 
 Add [stylelint] and [Media Use Custom Media] to your project.
