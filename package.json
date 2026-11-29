@@ -1,6 +1,6 @@
 {
   "name": "stylelint-media-use-custom-media",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "Enforce usage of custom media queries in CSS",
   "author": "Jonathan Neal <jonathantneal@hotmail.com>",
   "license": "CC0-1.0",
@@ -16,15 +16,15 @@
     "test": "node --test"
   },
   "engines": {
-    "node": ">=18.12.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "dependencies": {},
   "devDependencies": {
-    "stylelint": "^16.0.0",
-    "stylelint-test-rule-node": "^0.4.0"
+    "stylelint": "^18.0.0",
+    "stylelint-test-rule-node": "^2.0.0"
   },
   "peerDependencies": {
-    "stylelint": ">=16"
+    "stylelint": "> 18"
   },
   "keywords": [
     "stylelint",

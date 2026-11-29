@@ -1,12 +1,11 @@
 import fs from 'fs';
 import path from 'path';
-import postcss from 'postcss';
 import getCustomMediaFromRoot from './get-custom-media-from-root.mjs';
 
 /* Get Custom Media from CSS File
 /* ========================================================================== */
 
-async function getCustomMediaFromCSSFile(from) {
+async function getCustomMediaFromCSSFile(from, postcss) {
 	const css = await readFile(from);
 	const root = postcss.parse(css, { from });
 
@@ -51,7 +50,7 @@ async function getCustomMediaFromJSFile(from) {
 /* Get Custom Media from Imports
 /* ========================================================================== */
 
-export default function getCustomMediaFromImports(sources) {
+export default function getCustomMediaFromImports(sources, postcss) {
 	return sources.map(source => {
 		if (source instanceof Promise) {
 			return source;
@@ -78,7 +77,7 @@ export default function getCustomMediaFromImports(sources) {
 		const { type, from } = await source;
 
 		if (type === 'css') {
-			return Object.assign(await customMedia, await getCustomMediaFromCSSFile(from));
+			return Object.assign(await customMedia, await getCustomMediaFromCSSFile(from, postcss));
 		}
 
 		if (type === 'js') {

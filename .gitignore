@@ -3,5 +3,4 @@ node_modules
 !.editorconfig
 !.gitignore
 !.rollup.js
-!.tape.js
 !.travis.yml

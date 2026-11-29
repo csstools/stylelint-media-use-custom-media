@@ -1,5 +1,12 @@
 # Changes to Media Use Custom Media
 
+### 5.0.0
+
+- Updated: peer `stylelint` to `> 18` (breaking)
+- Updated: Node.js to `^22.22.2 || ^24.15.0 || >=26.0.0` (breaking)
+- Updated: use the PostCSS instance from the Stylelint result
+- Updated: dependencies
+
 ### 4.1.0 (Dec 20, 2025)
 
 - Handle default export when using ES modules
